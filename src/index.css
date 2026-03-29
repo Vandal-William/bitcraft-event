@@ -1,0 +1,289 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: Inter, system-ui, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+/* ===== VARIABLES ===== */
+:root {
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+  --bg-hover: #334155;
+
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+
+  --accent: #38bdf8;
+  --accent-warm: #f97316;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+
+  --radius: 12px;
+  --spacing: 16px;
+}
+
+.main-title {
+    text-align: center;
+    font-size: 24px;
+    margin: 20px 0;
+}
+
+/* ===== HEADER ===== */
+.calendar-header {
+  display: flex;
+  justify-content: center; /* 🔥 centre tout */
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* ===== BUTTON ===== */
+button {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+/* ===== GRID ===== */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing);
+}
+
+/* ===== DAY CARD ===== */
+.day-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 12px;
+  min-height: 220px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+}
+
+.day-card:hover {
+  transform: translateY(-2px);
+  background: var(--bg-hover);
+}
+
+/* ===== DAY HEADER ===== */
+.day-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.day-title {
+  font-weight: bold;
+}
+
+.day-date {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ===== SLOT ===== */
+.slot-title {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.slot-morning {
+  color: var(--accent);
+}
+
+.slot-evening {
+  color: var(--accent-warm);
+}
+
+/* ===== EVENT CARD ===== */
+.event-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+
+  font-size: 12px;
+  cursor: pointer;
+
+  transition: all 0.15s ease;
+}
+
+.event-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== EVENT DETAILS ===== */
+.event-player {
+  font-weight: bold;
+}
+
+.event-item {
+  color: var(--text-muted);
+}
+/* ===== SINGLE DAY VIEW ===== */
+.calendar-single {
+  max-width: 500px;
+  margin: auto;
+}
+
+/* NAVIGATION */
+.day-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.day-label {
+  text-align: center;
+  font-weight: bold;
+}
+
+.day-label span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* CARD plus grande */
+.day-card {
+  min-height: 300px;
+}
+/* ===== EVENT CARD PRO ===== */
+.event-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  padding: 10px;
+  margin-bottom: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  border-color: var(--accent);
+}
+
+/* ===== TOP LINE ===== */
+.event-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* PLAYER */
+.event-player {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* TYPE BADGE */
+.event-type {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(56,189,248,0.2);
+  color: var(--accent);
+}
+
+/* ITEM */
+.event-item {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* QUANTITY (important visuel) */
+.event-qty {
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+}
+
+/* ===== TIER COLORS ===== */
+.tier-1 { border-left: 3px solid #94a3b8; }
+.tier-2 { border-left: 3px solid #22c55e; }
+.tier-3 { border-left: 3px solid #3b82f6; }
+.tier-4 { border-left: 3px solid #a855f7; }
+.tier-5 { border-left: 3px solid #f59e0b; }
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.filters select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #1e1e1e;
+  color: white;
+}
+
+.calendar-single {
+  max-width: 800px;
+  margin: auto;
+}
+
+.day-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.day-label {
+  text-align: center;
+  font-weight: bold;
+}
+
+.day-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.slot-title {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.slot-morning {
+  color: #facc15;
+}
+
+.slot-evening {
+  color: #60a5fa;
+}
